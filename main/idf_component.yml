@@ -1,0 +1,4 @@
+# Managed component dependencies (pulled automatically on first `idf.py build`).
+dependencies:
+  idf: ">=5.2"
+  espressif/esp_lcd_st7796: "^1.3.0"       # ST7796S LCD driver

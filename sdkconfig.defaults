@@ -1,0 +1,23 @@
+# ---- Target ----
+CONFIG_IDF_TARGET="esp32s3"
+
+# ---- Console ----
+# CRITICAL: DB9=GPIO43 and DB10=GPIO44 are the LCD data bus on this board, and
+# they are also the default UART0 console (U0TXD/U0RXD). Move the console to the
+# built-in USB-Serial-JTAG (USB port) so those pins are free for the LCD.
+# Flash/monitor over the USB port:  idf.py -p <PORT> flash monitor
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+# CONFIG_ESP_CONSOLE_UART_DEFAULT is not set
+
+# ---- CPU / flash ----
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+
+# ---- PSRAM ----
+# Enable if your WROOM-1 module has PSRAM (…R8 = octal). The board avoids
+# GPIO33-37, so octal PSRAM does not conflict with the LCD pins.
+# CONFIG_SPIRAM=y
+# CONFIG_SPIRAM_MODE_OCT=y
+
+# ---- Main task stack ----
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
